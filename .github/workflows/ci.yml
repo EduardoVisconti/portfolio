@@ -52,7 +52,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: google/osv-scanner-action/osv-scanner-action@v2.7.0
+      - uses: google/osv-scanner-action/osv-scanner-action@v2.8.1
         with:
           scan-args: |-
             --lockfile=./package-lock.json
@@ -100,7 +100,7 @@ jobs:
       # axe measures text at opacity 0 - it reported the accent as #39471a.
       # npm run invariants asserts the palette at the source instead, which has
       # no such blind spot and fails rather than warns.
-      - uses: treosh/lighthouse-ci-action@v12
+      - uses: treosh/lighthouse-ci-action@v13
         with:
           configPath: ./lighthouserc.json
           uploadArtifacts: true
